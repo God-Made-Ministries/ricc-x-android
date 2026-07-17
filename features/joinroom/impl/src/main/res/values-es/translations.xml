@@ -12,7 +12,7 @@
   <string name="screen_join_room_decline_and_block_alert_title">"Rechazar invitación y bloquear"</string>
   <string name="screen_join_room_decline_and_block_button_title">"Rechazar y bloquear"</string>
   <string name="screen_join_room_fail_message">"Error al unirse"</string>
-  <string name="screen_join_room_fail_reason">"O es necesario estar invitado para unirse o puede haber restricciones de acceso."</string>
+  <string name="screen_join_room_fail_reason">"O es necesario estar invitado para unirse o puede haber restRICCiones de acceso."</string>
   <string name="screen_join_room_forget_action">"Olvidar"</string>
   <string name="screen_join_room_invite_required_message">"Necesitas una invitación para unirte"</string>
   <string name="screen_join_room_join_action">"Unirse"</string>

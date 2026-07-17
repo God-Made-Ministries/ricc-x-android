@@ -21,7 +21,7 @@ open class AnalyticsOptInStateProvider : PreviewParameterProvider<AnalyticsOptIn
 fun aAnalyticsOptInState(
     hasPolicyLink: Boolean = true,
 ) = AnalyticsOptInState(
-    applicationName = "Ricc",
+    applicationName = "RICC",
     hasPolicyLink = hasPolicyLink,
     eventSink = {}
 )

@@ -12,7 +12,7 @@
   <string name="screen_join_room_decline_and_block_alert_title">"Rebutja la invitació i bloqueja"</string>
   <string name="screen_join_room_decline_and_block_button_title">"Rebutja i bloqueja"</string>
   <string name="screen_join_room_fail_message">"Ha fallat la unió"</string>
-  <string name="screen_join_room_fail_reason">"O t\'han de convidar per unir-te o hi pot haver restriccions d\'accés."</string>
+  <string name="screen_join_room_fail_reason">"O t\'han de convidar per unir-te o hi pot haver restRICCions d\'accés."</string>
   <string name="screen_join_room_forget_action">"Oblida"</string>
   <string name="screen_join_room_invite_required_message">"Per unir-te, necessites una invitació"</string>
   <string name="screen_join_room_join_action">"Uneix-te"</string>

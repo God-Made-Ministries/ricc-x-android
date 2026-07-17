@@ -19,7 +19,7 @@ class DefaultAppPreferencesStoreTest {
     private val buildMeta = BuildMeta(
         buildType = BuildType.DEBUG,
         isDebuggable = true,
-        applicationName = "Element X",
+        applicationName = "Ricc",
         productionApplicationName = "Element",
         desktopApplicationName = "Element Desktop",
         applicationId = "io.element.android",

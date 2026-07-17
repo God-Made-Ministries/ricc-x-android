@@ -66,8 +66,8 @@ class ChooseAccountProviderPresenter(
                     AccountProvider(
                         url = url,
                         subtitle = null,
-                        isPublic = url == AuthenticationConfig.MATRIX_ORG_URL,
-                        isMatrixOrg = url == AuthenticationConfig.MATRIX_ORG_URL,
+                        isPublic = url == AuthenticationConfig.MOZILLA_ORG_URL,
+                        isMatrixOrg = url == AuthenticationConfig.MOZILLA_ORG_URL,
                     )
                 }
                 .toImmutableList()

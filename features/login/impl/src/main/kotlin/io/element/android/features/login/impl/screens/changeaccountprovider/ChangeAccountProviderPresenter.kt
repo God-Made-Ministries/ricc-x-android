@@ -31,13 +31,13 @@ class ChangeAccountProviderPresenter(
             enterpriseService.defaultHomeserverList()
                 .filter { it != EnterpriseService.ANY_ACCOUNT_PROVIDER }
                 .map { it.ensureProtocol() }
-                .ifEmpty { listOf(AuthenticationConfig.MATRIX_ORG_URL) }
+                .ifEmpty { listOf(AuthenticationConfig.MOZILLA_ORG_URL) }
                 .map { url ->
                     AccountProvider(
                         url = url,
                         subtitle = null,
-                        isPublic = url == AuthenticationConfig.MATRIX_ORG_URL,
-                        isMatrixOrg = url == AuthenticationConfig.MATRIX_ORG_URL,
+                        isPublic = url == AuthenticationConfig.MOZILLA_ORG_URL,
+                        isMatrixOrg = url == AuthenticationConfig.MOZILLA_ORG_URL,
                     )
                 }
                 .toImmutableList()

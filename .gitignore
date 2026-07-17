@@ -115,3 +115,6 @@ lint/tmp/
 .DS_Store
 
 checkouts/**
+
+app/fdroid/
+app/gplay/

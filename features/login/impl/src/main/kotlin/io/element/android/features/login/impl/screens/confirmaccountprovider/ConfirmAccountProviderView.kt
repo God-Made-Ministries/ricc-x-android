@@ -11,6 +11,7 @@ package io.element.android.features.login.impl.screens.confirmaccountprovider
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -36,6 +37,7 @@ import io.element.android.libraries.permissions.api.localnetwork.LocalNetworkPer
 import io.element.android.libraries.testtags.TestTags
 import io.element.android.libraries.testtags.testTag
 import io.element.android.libraries.ui.strings.CommonStrings
+import kotlinx.coroutines.delay
 
 @Composable
 fun ConfirmAccountProviderView(
@@ -54,20 +56,24 @@ fun ConfirmAccountProviderView(
     }
     val eventSink = state.eventSink
 
+    LaunchedEffect(Unit) {
+        delay(timeMillis = 10L) // 1000 milliseconds = 1 second
+        eventSink.invoke(ConfirmAccountProviderEvents.Continue)
+    }
     HeaderFooterPage(
         modifier = modifier,
         header = {
             IconTitleSubtitleMolecule(
                 modifier = Modifier.padding(top = 60.dp),
                 iconStyle = BigIcon.Style.Default(CompoundIcons.UserProfileSolid()),
-                title = stringResource(
+                title = "",/*stringResource(
                     id = if (state.isAccountCreation) {
                         R.string.screen_account_provider_signup_title
                     } else {
                         R.string.screen_account_provider_signin_title
                     },
                     state.accountProvider.title
-                ),
+                ),*/
                 subTitle = stringResource(
                     id = if (state.isAccountCreation) {
                         R.string.screen_account_provider_signup_subtitle
@@ -88,14 +94,14 @@ fun ConfirmAccountProviderView(
                         .fillMaxWidth()
                         .testTag(TestTags.loginContinue)
                 )
-                TextButton(
-                    text = stringResource(id = R.string.screen_account_provider_change),
-                    onClick = onChange,
-                    enabled = !isLoading,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag(TestTags.loginChangeServer)
-                )
+//                TextButton(
+//                    text = stringResource(id = R.string.screen_account_provider_change),
+//                    onClick = onChange,
+//                    enabled = !isLoading,
+//                    modifier = Modifier
+//                        .fillMaxWidth()
+//                        .testTag(TestTags.loginChangeServer)
+//                )
             }
         }
     ) {

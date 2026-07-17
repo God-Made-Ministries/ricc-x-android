@@ -25,7 +25,7 @@ class AccountProviderDataSource(
     private val defaultAccountProvider = createAccountProvider(
         url = enterpriseService.defaultHomeserverList()
             .firstOrNull { it != EnterpriseService.ANY_ACCOUNT_PROVIDER }
-            ?: AuthenticationConfig.MATRIX_ORG_URL
+            ?: AuthenticationConfig.MOZILLA_ORG_URL
     )
 
     private val accountProvider: MutableStateFlow<AccountProvider> = MutableStateFlow(defaultAccountProvider)
@@ -48,8 +48,8 @@ class AccountProviderDataSource(
         return AccountProvider(
             url = url,
             subtitle = null,
-            isPublic = url == AuthenticationConfig.MATRIX_ORG_URL,
-            isMatrixOrg = url == AuthenticationConfig.MATRIX_ORG_URL,
+            isPublic = url == AuthenticationConfig.MOZILLA_ORG_URL,
+            isMatrixOrg = url == AuthenticationConfig.MOZILLA_ORG_URL,
         )
     }
 }

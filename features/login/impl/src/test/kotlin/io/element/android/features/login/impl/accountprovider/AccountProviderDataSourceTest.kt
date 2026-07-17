@@ -29,7 +29,7 @@ class AccountProviderDataSourceTest {
             val initialState = awaitItem()
             assertThat(initialState).isEqualTo(
                 AccountProvider(
-                    url = AuthenticationConfig.MATRIX_ORG_URL,
+                    url = AuthenticationConfig.MOZILLA_ORG_URL,
                     title = "matrix.org",
                     subtitle = null,
                     isPublic = true,
@@ -43,14 +43,14 @@ class AccountProviderDataSourceTest {
     fun `present - initial state - matrix org`() = runTest {
         val sut = AccountProviderDataSource(
             FakeEnterpriseService(
-                defaultHomeserverListResult = { listOf(AuthenticationConfig.MATRIX_ORG_URL) }
+                defaultHomeserverListResult = { listOf(AuthenticationConfig.MOZILLA_ORG_URL) }
             )
         )
         sut.flow.test {
             val initialState = awaitItem()
             assertThat(initialState).isEqualTo(
                 AccountProvider(
-                    url = AuthenticationConfig.MATRIX_ORG_URL,
+                    url = AuthenticationConfig.MOZILLA_ORG_URL,
                     title = "matrix.org",
                     subtitle = null,
                     isPublic = true,
@@ -64,14 +64,14 @@ class AccountProviderDataSourceTest {
     fun `present - ensure that default homeserver is not star char`() = runTest {
         val sut = AccountProviderDataSource(
             FakeEnterpriseService(
-                defaultHomeserverListResult = { listOf(EnterpriseService.ANY_ACCOUNT_PROVIDER, AuthenticationConfig.MATRIX_ORG_URL) }
+                defaultHomeserverListResult = { listOf(EnterpriseService.ANY_ACCOUNT_PROVIDER, AuthenticationConfig.MOZILLA_ORG_URL) }
             )
         )
         sut.flow.test {
             val initialState = awaitItem()
             assertThat(initialState).isEqualTo(
                 AccountProvider(
-                    url = AuthenticationConfig.MATRIX_ORG_URL,
+                    url = AuthenticationConfig.MOZILLA_ORG_URL,
                     title = "matrix.org",
                     subtitle = null,
                     isPublic = true,
@@ -86,7 +86,7 @@ class AccountProviderDataSourceTest {
         val sut = AccountProviderDataSource(FakeEnterpriseService())
         sut.flow.test {
             val initialState = awaitItem()
-            assertThat(initialState.url).isEqualTo(AuthenticationConfig.MATRIX_ORG_URL)
+            assertThat(initialState.url).isEqualTo(AuthenticationConfig.MOZILLA_ORG_URL)
             sut.setAccountProvider(AccountProvider(url = "https://example.com"))
             val changedState = awaitItem()
             assertThat(changedState).isEqualTo(
@@ -100,7 +100,7 @@ class AccountProviderDataSourceTest {
             )
             sut.reset()
             val resetState = awaitItem()
-            assertThat(resetState.url).isEqualTo(AuthenticationConfig.MATRIX_ORG_URL)
+            assertThat(resetState.url).isEqualTo(AuthenticationConfig.MOZILLA_ORG_URL)
         }
     }
 
@@ -109,7 +109,7 @@ class AccountProviderDataSourceTest {
         val sut = AccountProviderDataSource(FakeEnterpriseService())
         sut.flow.test {
             val initialState = awaitItem()
-            assertThat(initialState.url).isEqualTo(AuthenticationConfig.MATRIX_ORG_URL)
+            assertThat(initialState.url).isEqualTo(AuthenticationConfig.MOZILLA_ORG_URL)
             sut.setUrl(url = "https://example.com")
             val changedState = awaitItem()
             assertThat(changedState).isEqualTo(
@@ -123,7 +123,7 @@ class AccountProviderDataSourceTest {
             )
             sut.reset()
             val resetState = awaitItem()
-            assertThat(resetState.url).isEqualTo(AuthenticationConfig.MATRIX_ORG_URL)
+            assertThat(resetState.url).isEqualTo(AuthenticationConfig.MOZILLA_ORG_URL)
         }
     }
 }

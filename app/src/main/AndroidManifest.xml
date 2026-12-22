@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?><!--
-  ~ Copyright (c) 2025 Element Creations Ltd.
+  ~ Copyright (c) 2025 RICC Creations Ltd.
   ~ Copyright 2022 New Vector Ltd.
   ~
   ~ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial.
@@ -74,7 +74,7 @@
                 <data android:scheme="@string/login_redirect_scheme" />
             </intent-filter>
             <!--
-              Element web links and Element mobile links are declared in the activity-alias
+              RICC web links and RICC mobile links are declared in the activity-alias
               ".ElementLinksActivity" below, so that they can be disabled at build time.
             -->
             <!--
@@ -127,7 +127,7 @@
 
         <!--
           The intent-filter element does not support the android:enabled attribute, so the
-          Element links are declared in an activity-alias of MainActivity, which can be disabled.
+          RICC links are declared in an activity-alias of MainActivity, which can be disabled.
           See BuildTimeConfig.ELEMENT_LINKS_ENABLED and BuildTimeConfig.ELEMENT_MOBILE_LINK_PATH.
         -->
         <activity-alias
@@ -136,7 +136,7 @@
             android:exported="true"
             android:targetActivity=".MainActivity">
             <!--
-              Element web links
+              RICC web links
             -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
@@ -154,7 +154,7 @@
                 <data android:host="staging.element.io" />
             </intent-filter>
             <!--
-              Element mobile links
+              RICC mobile links
               Example: https://mobile.element.io/element/?account_provider=example.org&login_hint=mxid:@alice:example.org
             -->
             <intent-filter android:autoVerify="true">

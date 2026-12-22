@@ -129,13 +129,13 @@ fun ConfirmAccountProviderView(
         header = {
             IconTitleSubtitleMolecule(
                 iconStyle = BigIcon.Style.Default(CompoundIcons.UserProfileSolid()),
-                title = stringResource(
+                title = "",/*stringResource(
                     id = if (state.isAccountCreation) {
                         R.string.screen_change_server_title_register
                     } else {
                         R.string.screen_change_server_title_login
                     }
-                ),
+                ),*/
                 subTitle = null,
             )
         },
@@ -157,60 +157,60 @@ fun ConfirmAccountProviderView(
         val ghostTransformation = remember(suggestionSuffix, ghostColor) {
             GhostSuffixOutputTransformation(suggestionSuffix, ghostColor)
         }
-        TextField(
-            state = state.accountProviderInput,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 40.dp)
-                .focusRequester(focusRequester)
-                .testTag(TestTags.changeServerServer),
-            label = stringResource(id = R.string.screen_change_server_textfield_header),
-            placeholder = stringResource(id = R.string.screen_change_server_textfield_placeholder),
-            supportingText = stringResource(
-                id = if (state.isAccountCreation) {
-                    R.string.screen_change_server_textfield_footer_register
-                } else {
-                    R.string.screen_change_server_textfield_footer_login
-                }
-            ),
-            outputTransformation = ghostTransformation,
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Uri,
-                imeAction = ImeAction.Done,
-            ),
-            onKeyboardAction = {
-                if (suggestionSuffix.isNotEmpty()) {
-                    // A completion is showing: accept it into the field and drop focus, dismissing the
-                    // keyboard. This shows the completed server (with no stray mid-text cursor, since the
-                    // field is no longer focused) ready to sign in with Continue. When no completion is
-                    // showing, Done submits directly.
-                    state.accountProviderInput.setTextAndPlaceCursorAtEnd(input + suggestionSuffix)
-                    focusManager.clearFocus(force = true)
-                } else {
-                    submit()
-                }
-            },
-            lineLimits = TextFieldLineLimits.SingleLine,
-            trailingIcon = if (input.isNotEmpty()) {
-                {
-                    Box(
-                        Modifier.clickable(
-                            onClickLabel = stringResource(CommonStrings.action_clear),
-                            role = Role.Button,
-                        ) {
-                            state.accountProviderInput.clearText()
-                        }
-                    ) {
-                        Icon(
-                            imageVector = CompoundIcons.Close(),
-                            contentDescription = stringResource(CommonStrings.action_clear)
-                        )
-                    }
-                }
-            } else {
-                null
-            },
-        )
+//        TextField(
+//            state = state.accountProviderInput,
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .padding(top = 40.dp)
+//                .focusRequester(focusRequester)
+//                .testTag(TestTags.changeServerServer),
+//            label = stringResource(id = R.string.screen_change_server_textfield_header),
+//            placeholder = stringResource(id = R.string.screen_change_server_textfield_placeholder),
+//            supportingText = stringResource(
+//                id = if (state.isAccountCreation) {
+//                    R.string.screen_change_server_textfield_footer_register
+//                } else {
+//                    R.string.screen_change_server_textfield_footer_login
+//                }
+//            ),
+//            outputTransformation = ghostTransformation,
+//            keyboardOptions = KeyboardOptions(
+//                keyboardType = KeyboardType.Uri,
+//                imeAction = ImeAction.Done,
+//            ),
+//            onKeyboardAction = {
+//                if (suggestionSuffix.isNotEmpty()) {
+//                    // A completion is showing: accept it into the field and drop focus, dismissing the
+//                    // keyboard. This shows the completed server (with no stray mid-text cursor, since the
+//                    // field is no longer focused) ready to sign in with Continue. When no completion is
+//                    // showing, Done submits directly.
+//                    state.accountProviderInput.setTextAndPlaceCursorAtEnd(input + suggestionSuffix)
+//                    focusManager.clearFocus(force = true)
+//                } else {
+//                    submit()
+//                }
+//            },
+//            lineLimits = TextFieldLineLimits.SingleLine,
+//            trailingIcon = if (input.isNotEmpty()) {
+//                {
+//                    Box(
+//                        Modifier.clickable(
+//                            onClickLabel = stringResource(CommonStrings.action_clear),
+//                            role = Role.Button,
+//                        ) {
+//                            state.accountProviderInput.clearText()
+//                        }
+//                    ) {
+//                        Icon(
+//                            imageVector = CompoundIcons.Close(),
+//                            contentDescription = stringResource(CommonStrings.action_clear)
+//                        )
+//                    }
+//                }
+//            } else {
+//                null
+//            },
+//        )
     }
 
     // Renders the account-provider validation errors, progress and permission dialogs.

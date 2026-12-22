@@ -19,8 +19,8 @@ open class AccountProviderPreviewParam : PreviewParameterProvider<AccountProvide
 }
 
 fun anAccountProviderManaged(
-    serverName: String = "matrix.org",
-    baseUrl: String = "https://matrix-client.matrix.org",
+    serverName: String = "mozilla.org",
+    baseUrl: String = "https://mozilla.org",
     canUseServerName: Boolean = true,
 ) = AccountProvider.Managed(
     serverName = serverName,
@@ -29,7 +29,7 @@ fun anAccountProviderManaged(
 )
 
 fun anAccountProviderGeneric(
-    serverName: String = "matrix.org",
+    serverName: String = "mozilla.org",
 ) = AccountProvider.Generic(
     serverName = serverName,
 )

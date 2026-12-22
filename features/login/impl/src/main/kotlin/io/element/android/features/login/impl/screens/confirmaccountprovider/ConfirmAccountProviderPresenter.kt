@@ -35,6 +35,10 @@ import io.element.android.libraries.matrix.api.accountprovider.matrixOrgAccountP
 import io.element.android.libraries.matrix.api.core.MatrixPatterns
 import io.element.android.libraries.preferences.api.store.AppPreferencesStore
 import kotlinx.coroutines.flow.map
+import io.element.android.libraries.architecture.AsyncData
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.map
+import kotlin.time.Duration.Companion.milliseconds
 
 @AssistedInject
 class ConfirmAccountProviderPresenter(
@@ -99,6 +103,25 @@ class ConfirmAccountProviderPresenter(
                 }
         }
 
+        val isLoading = loginModeState.loginMode is AsyncData.Loading ||
+            changeServerState.changeServerAction is AsyncData.Loading
+        val submitEnabled = accountProviderInput.text.isNotBlank() &&
+            loginModeState.loginMode is AsyncData.Uninitialized &&
+            changeServerState.changeServerAction is AsyncData.Uninitialized
+
+        var hasAutoSubmitted by rememberSaveable { mutableStateOf(false) }
+        val latestAccountProviderToSubmit by rememberUpdatedState(
+            accountProviderInputText + (
+                accountProviderSuggestion
+                    ?.takeIf {
+                        it.length > accountProviderInputText.length &&
+                            it.startsWith(accountProviderInputText, ignoreCase = true)
+                    }
+                    ?.substring(accountProviderInputText.length)
+                    .orEmpty()
+                )
+        )
+
         // The account provider submitted via Continue (carried by the event, so it reflects the exact field
         // text at click time); used to actually sign in once validation succeeds.
         var submittedAccountProvider by remember { mutableStateOf<String?>(null) }
@@ -131,6 +154,7 @@ class ConfirmAccountProviderPresenter(
                 // Validate (and persist) the chosen account provider before proceeding. This also enforces the
                 // account-provider access control, which the login submit does not run on its own.
                 is ConfirmAccountProviderEvent.Continue -> {
+                    hasAutoSubmitted = true
                     // Apply the accepted account provider (any accepted completion) back into the field so it
                     // renders the full server rather than the typed prefix, and survives the OAuth round-trip.
                     val accountProvider = event.accountProvider.trim()
@@ -159,6 +183,15 @@ class ConfirmAccountProviderPresenter(
             }
         }
 
+        LaunchedEffect(submitEnabled, isLoading) {
+            if (!hasAutoSubmitted && submitEnabled) {
+                delay(500.milliseconds)
+                if (!hasAutoSubmitted) {
+                    hasAutoSubmitted = true
+                    handleEvent(ConfirmAccountProviderEvent.Continue(latestAccountProviderToSubmit))
+                }
+            }
+        }
         return ConfirmAccountProviderState(
             accountProviderInput = accountProviderInput,
             accountProviderSuggestion = accountProviderSuggestion,
